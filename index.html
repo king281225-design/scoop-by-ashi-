@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scoops by Aashi — Premium Ice Cream Experience</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --lavender:#B48FD6;
+  --lavender-deep:#8B5FB8;
+  --pink:#FF6FA5;
+  --pink-deep:#E84E8A;
+  --yellow:#FFC94A;
+  --mint:#A8E6CF;
+  --choc:#6B3E26;
+  --choc-deep:#4A2A19;
+  --cream:#FFF8F2;
+  --white:#ffffff;
+  --font-display:'Baloo 2', system-ui, sans-serif;
+  --font-body:'Quicksand', system-ui, sans-serif;
+  --shadow-soft: 0 12px 30px rgba(107,62,38,0.12);
+  --shadow-pop: 0 18px 40px rgba(184,95,184,0.28);
+  --radius-lg: 28px;
+  --radius-md: 20px;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  background:var(--cream);
+  color:var(--choc-deep);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{display:block; max-width:100%;}
+a{color:inherit; text-decoration:none;}
+button{font-family:inherit; cursor:pointer; border:none;}
+h1,h2,h3,h4{font-family:var(--font-display); font-weight:700; letter-spacing:0.3px;}
+.eyebrow{
+  font-family:var(--font-display);
+  font-size:13px;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+  color:var(--pink-deep);
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:10px;
+}
+.eyebrow::before{content:"🍨"; font-size:14px;}
+.section{
+  position:relative;
+  padding:100px 6vw 90px;
+  max-width:1320px;
+  margin:0 auto;
+}
+.section-head{
+  text-align:center;
+  max-width:640px;
+  margin:0 auto 52px;
+}
+.section-head h2{
+  font-size:clamp(30px,4.5vw,46px);
+  color:var(--choc-deep);
+  line-height:1.15;
+}
+.section-head p{
+  color:#8a6a56;
+  font-size:16px;
+  margin-top:12px;
+}
+@media(prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+}
+
+/* ============ DRIP DIVIDER (signature element) ============ */
+.drip{
+  display:block;
+  width:100%;
+  height:64px;
+  position:relative;
+  z-index:3;
+  margin-top:-2px;
+}
+.drip svg{width:100%; height:100%;}
+
+/* ============ SPLASH SCREEN ============ */
+#splash{
+  position:fixed; inset:0; z-index:9999;
+  background:linear-gradient(160deg,#C9A6E8 0%, var(--lavender) 45%, var(--pink) 100%);
+  display:flex; align-items:center; justify-content:center;
+  flex-direction:column;
+  overflow:hidden;
+  transition:opacity 0.9s ease, transform 0.9s ease;
+}
+#splash.hide{
+  opacity:0;
+  transform:scale(1.15);
+  pointer-events:none;
+}
+.splash-float{
+  position:absolute;
+  font-size:38px;
+  opacity:0.85;
+  animation:floatUp linear infinite;
+  filter:drop-shadow(0 6px 10px rgba(0,0,0,0.12));
+}
+@keyframes floatUp{
+  0%{transform:translateY(110vh) rotate(0deg); opacity:0;}
+  10%{opacity:0.9;}
+  90%{opacity:0.9;}
+  100%{transform:translateY(-15vh) rotate(30deg); opacity:0;}
+}
+.splash-logo-wrap{
+  position:relative;
+  z-index:2;
+  text-align:center;
+  color:var(--white);
+}
+.splash-cone{
+  font-size:74px;
+  animation:dropIn 1s cubic-bezier(.34,1.56,.64,1) both, wiggle 2.2s ease-in-out 1s infinite;
+  filter:drop-shadow(0 10px 18px rgba(0,0,0,0.25));
+}
+@keyframes dropIn{
+  0%{transform:translateY(-140px) scale(0.5); opacity:0;}
+  70%{transform:translateY(6px) scale(1.05);}
+  100%{transform:translateY(0) scale(1); opacity:1;}
+}
+@keyframes wiggle{
+  0%,100%{transform:rotate(-3deg);}
+  50%{transform:rotate(3deg);}
+}
+.splash-title{
+  font-family:var(--font-display);
+  font-size:clamp(34px,7vw,58px);
+  margin-top:18px;
+  text-shadow:0 6px 20px rgba(0,0,0,0.18);
+  opacity:0;
+  animation:riseIn 0.8s ease 0.9s forwards;
+}
+.splash-sub{
+  font-family:var(--font-body);
+  font-weight:600;
+  font-size:15px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-top:10px;
+  opacity:0;
+  animation:riseIn 0.8s ease 1.2s forwards;
+}
+@keyframes riseIn{
+  from{opacity:0; transform:translateY(16px);}
+  to{opacity:1; transform:translateY(0);}
+}
+.splash-sparkle{
+  position:absolute;
+  color:#fff;
+  font-size:18px;
+  animation:sparkle 1.6s ease-in-out infinite;
+}
+@keyframes sparkle{
+  0%,100%{opacity:0; transform:scale(0.4) rotate(0deg);}
+  50%{opacity:1; transform:scale(1) rotate(180deg);}
+}
+.confetti-piece{
+  position:absolute;
+  width:8px; height:14px;
+  top:-20px;
+  border-radius:2px;
+  animation:confettiFall 2.4s ease-in forwards;
+}
+@keyframes confettiFall{
+  to{transform:translateY(115vh) rotate(540deg); opacity:0.2;}
+}
+.skip-splash{
+  position:absolute; bottom:34px; left:50%; transform:translateX(-50%);
+  color:rgba(255,255,255,0.85);
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:1px;
+  border:1.5px solid rgba(255,255,255,0.6);
+  padding:9px 20px;
+  border-radius:30px;
+  background:rgba(255,255,255,0.08);
+  opacity:0;
+  animation:riseIn 0.8s ease 1.6s forwards;
+}
+.skip-splash:hover{background:rgba(255,255,255,0.2);}
+
+/* ============ AMBIENT BACKGROUND DECOR ============ */
+.bg-decor{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  overflow:hidden;
+}
+.blob{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(2px);
+  opacity:0.5;
+}
+
+/* ============ HEADER ============ */
+header{
+  position:sticky; top:0; z-index:500;
+  background:rgba(255,248,242,0.88);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(107,62,38,0.08);
+}
+.nav-wrap{
+  max-width:1320px; margin:0 auto;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 6vw;
+  gap:20px;
+}
+.logo{
+  display:flex; align-items:center; gap:10px;
+  font-family:var(--font-display);
+  font-size:22px;
+  color:var(--pink-deep);
+}
+.logo-badge{
+  width:42px; height:42px; border-radius:50%;
+  background:linear-gradient(135deg,var(--yellow),var(--pink));
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px;
+  box-shadow:var(--shadow-soft);
+}
+nav.main-nav{
+  display:flex; gap:30px;
+  font-weight:600; font-size:15px;
+}
+nav.main-nav a{
+  position:relative; padding:6px 0; color:var(--choc-deep);
+  transition:color 0.25s;
+}
+nav.main-nav a::after{
+  content:""; position:absolute; left:0; bottom:0; height:2px; width:0;
+  background:var(--pink); transition:width 0.25s;
+}
+nav.main-nav a:hover{color:var(--pink-deep);}
+nav.main-nav a:hover::after{width:100%;}
+.header-actions{display:flex; align-items:center; gap:10px;}
+.chip-btn{
+  display:flex; align-items:center; gap:6px;
+  font-size:13px; font-weight:700;
+  padding:9px 14px;
+  border-radius:30px;
+  background:var(--white);
+  box-shadow:var(--shadow-soft);
+  transition:transform 0.25s, box-shadow 0.25s;
+  white-space:nowrap;
+}
+.chip-btn:hover{transform:translateY(-2px); box-shadow:var(--shadow-pop);}
+.chip-btn.rating{color:#B8860B;}
+.chip-btn.wa{background:#25D366; color:#fff;}
+.menu-toggle{display:none; font-size:26px; background:none; color:var(--pink-deep);}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;
+  min-height:92vh;
+  display:flex; align-items:center;
+  background:radial-gradient(circle at 15% 20%, #F3E3FF 0%, transparent 45%),
+             radial-gradient(circle at 85% 75%, #FFE3EE 0%, transparent 50%),
+             var(--cream);
+  overflow:hidden;
+  padding:60px 6vw 40px;
+}
+.hero-inner{
+  max-width:1320px; margin:0 auto;
+  display:grid; grid-template-columns:1.1fr 0.9fr;
+  gap:40px; align-items:center;
+  width:100%;
+  position:relative; z-index:2;
+}
+.hero-eyebrow{
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--white); padding:8px 16px; border-radius:30px;
+  font-weight:700; font-size:13px; color:var(--pink-deep);
+  box-shadow:var(--shadow-soft);
+  margin-bottom:22px;
+}
+.hero h1{
+  font-size:clamp(40px,6vw,68px);
+  line-height:1.05;
+  color:var(--choc-deep);
+}
+.hero h1 span{
+  background:linear-gradient(100deg,var(--pink-deep),var(--lavender-deep));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.hero p.lead{
+  margin-top:20px; font-size:18px; color:#7a5a48; font-weight:600;
+  letter-spacing:0.3px;
+}
+.hero-ctas{display:flex; gap:16px; margin-top:34px; flex-wrap:wrap;}
+.btn{
+  padding:16px 30px; border-radius:40px; font-weight:700; font-size:15px;
+  display:inline-flex; align-items:center; gap:8px;
+  transition:transform 0.25s ease, box-shadow 0.25s ease;
+}
+.btn-primary{
+  background:linear-gradient(120deg,var(--pink),var(--pink-deep));
+  color:#fff; box-shadow:0 14px 30px rgba(232,78,138,0.38);
+}
+.btn-primary:hover{transform:translateY(-3px) scale(1.02);}
+.btn-secondary{
+  background:#25D366; color:#fff;
+  box-shadow:0 14px 30px rgba(37,211,102,0.35);
+}
+.btn-secondary:hover{transform:translateY(-3px) scale(1.02);}
+.btn-ghost{
+  background:var(--white); color:var(--choc-deep);
+  box-shadow:var(--shadow-soft);
+}
+.hero-stats{
+  display:flex; gap:34px; margin-top:44px; flex-wrap:wrap;
+}
+.hero-stats div{font-family:var(--font-display); font-size:26px; color:var(--pink-deep);}
+.hero-stats small{display:block; font-family:var(--font-body); font-size:12px; color:#8a6a56; font-weight:600; letter-spacing:0.5px; text-transform:uppercase; margin-top:2px;}
+
+.hero-visual{
+  position:relative;
+  height:520px;
+  display:flex; align-items:center; justify-content:center;
+}
+.cone-hero{
+  position:relative;
+  font-size:220px;
+  animation:bob 4s ease-in-out infinite;
+  filter:drop-shadow(0 30px 30px rgba(107,62,38,0.25));
+  z-index:2;
+}
+@keyframes bob{
+  0%,100%{transform:translateY(0) rotate(-2deg);}
+  50%{transform:translateY(-18px) rotate(2deg);}
+}
+.orbit-item{
+  position:absolute;
+  font-size:40px;
+  animation:orbitFloat 6s ease-in-out infinite;
+  filter:drop-shadow(0 8px 10px rgba(0,0,0,0.12));
+}
+@keyframes orbitFloat{
+  0%,100%{transform:translateY(0) rotate(0deg);}
+  50%{transform:translateY(-24px) rotate(12deg);}
+}
+.ring{
+  position:absolute; border-radius:50%;
+  border:2px dashed rgba(180,143,214,0.35);
+}
+
+/* ============ CATEGORY QUICK NAV ============ */
+.quick-nav{
+  position:relative; z-index:5;
+  display:flex; gap:14px; overflow-x:auto;
+  padding:18px 6vw;
+  background:var(--white);
+  box-shadow:0 4px 18px rgba(107,62,38,0.06);
+  scrollbar-width:none;
+}
+.quick-nav::-webkit-scrollbar{display:none;}
+.quick-nav a{
+  flex:0 0 auto;
+  padding:10px 20px; border-radius:30px;
+  background:var(--cream); font-weight:700; font-size:14px;
+  border:2px solid transparent;
+  transition:all 0.25s;
+  display:flex; align-items:center; gap:6px;
+}
+.quick-nav a:hover{border-color:var(--pink); color:var(--pink-deep); transform:translateY(-2px);}
+
+/* ============ MENU CARDS ============ */
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+  gap:26px;
+}
+.menu-card{
+  position:relative;
+  background:rgba(255,255,255,0.65);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.6);
+  border-radius:var(--radius-md);
+  padding:26px 22px 22px;
+  box-shadow:var(--shadow-soft);
+  transition:transform 0.35s cubic-bezier(.2,.8,.3,1.2), box-shadow 0.35s;
+  overflow:hidden;
+}
+.menu-card:hover{
+  transform:translateY(-8px) rotate(-0.4deg);
+  box-shadow:var(--shadow-pop);
+}
+.menu-card .medallion{
+  width:76px; height:76px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:38px;
+  margin-bottom:16px;
+  box-shadow:inset 0 -6px 10px rgba(0,0,0,0.08);
+  transition:transform 0.35s;
+}
+.menu-card:hover .medallion{transform:scale(1.1) rotate(-6deg);}
+.menu-card h4{font-size:19px; color:var(--choc-deep); margin-bottom:10px; line-height:1.3;}
+.price-row{
+  display:flex; justify-content:space-between; align-items:center;
+  font-size:13px; font-weight:700; color:#8a6a56;
+  border-top:1.5px dashed rgba(107,62,38,0.15);
+  padding-top:10px; margin-top:4px;
+}
+.price-row + .price-row{border-top:none; padding-top:2px;}
+.price-tag{
+  background:var(--yellow); color:var(--choc-deep);
+  padding:5px 12px; border-radius:20px; font-family:var(--font-display); font-size:14px;
+}
+.single-price{
+  margin-top:8px;
+  display:inline-block;
+  background:var(--yellow); color:var(--choc-deep);
+  padding:6px 16px; border-radius:20px; font-family:var(--font-display); font-size:15px;
+}
+
+/* scoops section tint */
+#scoops{background:linear-gradient(180deg, var(--cream), #FBEFFF);}
+
+/* ============ BEST SELLERS / SIGNATURE JARS ============ */
+#bestsellers{
+  background:linear-gradient(160deg, var(--lavender) 0%, var(--pink-deep) 100%);
+  color:#fff;
+  padding-top:110px; padding-bottom:120px;
+  position:relative;
+  overflow:hidden;
+}
+#bestsellers .section-head h2{color:#fff;}
+#bestsellers .section-head p{color:rgba(255,255,255,0.85);}
+#bestsellers .eyebrow{color:var(--yellow);}
+#bestsellers .eyebrow::before{content:"⭐";}
+.jar-grid{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:32px;
+}
+.jar-card{
+  position:relative;
+  background:rgba(255,255,255,0.1);
+  border:1px solid rgba(255,255,255,0.25);
+  backdrop-filter:blur(8px);
+  border-radius:var(--radius-lg);
+  padding:36px 28px 30px;
+  text-align:center;
+  transition:transform 0.4s cubic-bezier(.2,.8,.3,1.2);
+}
+.jar-card:hover{transform:translateY(-10px) scale(1.02);}
+.ribbon{
+  position:absolute; top:18px; right:-38px;
+  background:var(--yellow); color:var(--choc-deep);
+  font-family:var(--font-display); font-size:12px; font-weight:700;
+  padding:6px 46px; transform:rotate(40deg);
+  box-shadow:0 4px 10px rgba(0,0,0,0.2);
+  animation:glowPulse 2s ease-in-out infinite;
+}
+@keyframes glowPulse{
+  0%,100%{box-shadow:0 4px 10px rgba(0,0,0,0.2);}
+  50%{box-shadow:0 4px 22px rgba(255,201,74,0.7);}
+}
+.jar-emoji{font-size:64px; margin-bottom:16px; filter:drop-shadow(0 10px 14px rgba(0,0,0,0.25));}
+.jar-card h4{font-size:24px; margin-bottom:6px;}
+.jar-country{
+  display:inline-block; font-size:12px; font-weight:700; letter-spacing:1px;
+  text-transform:uppercase; color:var(--yellow); margin-bottom:14px;
+}
+.jar-price{
+  font-family:var(--font-display); font-size:28px; color:#fff; margin-bottom:18px;
+}
+.jar-card .btn-secondary{width:100%; justify-content:center;}
+
+/* ============ SPECIAL TREATS ============ */
+#treats{background:var(--cream);}
+.treats-grid .menu-card .medallion{background:linear-gradient(135deg,#FFD9A0,var(--yellow));}
+
+/* ============ KULFI ============ */
+#kulfi{
+  background:linear-gradient(180deg,#FFF3E2, var(--cream));
+}
+.kulfi-grid .menu-card .medallion{background:linear-gradient(135deg,var(--mint),#7fd6ac);}
+
+/* ============ EXTRAS ============ */
+.extras-row{
+  display:flex; flex-wrap:wrap; gap:20px; justify-content:center;
+}
+.extra-pill{
+  background:var(--white); border-radius:30px; padding:16px 26px;
+  display:flex; align-items:center; gap:12px; box-shadow:var(--shadow-soft);
+  font-weight:700; font-size:15px;
+}
+.extra-pill .medallion-sm{
+  width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(135deg,var(--pink),var(--yellow)); font-size:20px;
+}
+
+/* ============ GALLERY ============ */
+#gallery{background:var(--choc-deep); color:#fff;}
+#gallery .section-head h2{color:#fff;}
+#gallery .section-head p{color:rgba(255,255,255,0.75);}
+#gallery .eyebrow{color:var(--mint);}
+#gallery .eyebrow::before{content:"📸";}
+.masonry{
+  columns:4 220px; column-gap:18px;
+}
+.masonry-item{
+  break-inside:avoid; margin-bottom:18px; border-radius:18px; overflow:hidden;
+  position:relative;
+  background:linear-gradient(160deg, var(--lavender), var(--pink-deep));
+  display:flex; align-items:center; justify-content:center;
+  color:rgba(255,255,255,0.85);
+  font-weight:700; font-size:14px; text-align:center; padding:20px;
+  cursor:pointer;
+  transition:transform 0.35s ease;
+}
+.masonry-item:nth-child(3n+1){height:230px; background:linear-gradient(160deg,var(--pink),var(--pink-deep));}
+.masonry-item:nth-child(3n+2){height:180px; background:linear-gradient(160deg,var(--mint),#5cbf94);}
+.masonry-item:nth-child(3n){height:280px; background:linear-gradient(160deg,var(--yellow),#e0a020);}
+.masonry-item:hover{transform:scale(1.04) rotate(-1deg);}
+.masonry-item span.emoji{font-size:44px; display:block; margin-bottom:8px;}
+
+/* ============ ABOUT ============ */
+#about{
+  display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;
+}
+.about-art{
+  position:relative; height:380px;
+  display:flex; align-items:center; justify-content:center;
+}
+.about-art .blob-shape{
+  position:absolute; width:320px; height:320px; border-radius:45% 55% 60% 40%/50% 45% 55% 50%;
+  background:linear-gradient(150deg, var(--mint), var(--lavender));
+  animation:morph 8s ease-in-out infinite;
+}
+@keyframes morph{
+  0%,100%{border-radius:45% 55% 60% 40%/50% 45% 55% 50%;}
+  50%{border-radius:60% 40% 45% 55%/45% 55% 45% 55%;}
+}
+.about-art .big-emoji{position:relative; font-size:120px; z-index:2; filter:drop-shadow(0 20px 20px rgba(0,0,0,0.2));}
+#about h2{font-size:clamp(28px,4vw,42px); margin-bottom:18px;}
+#about p{color:#7a5a48; font-size:16px; line-height:1.8; font-weight:500;}
+.about-badges{display:flex; gap:16px; margin-top:26px; flex-wrap:wrap;}
+.about-badges div{
+  background:var(--white); padding:14px 18px; border-radius:16px; box-shadow:var(--shadow-soft);
+  font-weight:700; font-size:14px; display:flex; align-items:center; gap:8px;
+}
+
+/* ============ BULK ORDERS ============ */
+#bulk{
+  background:linear-gradient(120deg, var(--yellow), #FFA95C);
+  border-radius:var(--radius-lg);
+  margin:0 6vw 100px;
+  padding:70px 6vw;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  max-width:1320px;
+  margin-left:auto; margin-right:auto;
+}
+#bulk h2{font-size:clamp(28px,4.5vw,42px); color:var(--choc-deep);}
+#bulk p{margin-top:12px; font-size:16px; color:#5a3a20; font-weight:700;}
+.bulk-tags{display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin:30px 0;}
+.bulk-tags span{
+  background:rgba(255,255,255,0.6); padding:9px 18px; border-radius:20px; font-weight:700; font-size:13px;
+}
+#bulk .btn-secondary{font-size:16px; padding:18px 38px;}
+
+/* ============ REVIEWS ============ */
+#reviews{background:var(--cream);}
+.review-track{
+  display:flex; gap:22px; overflow-x:auto; padding:10px 4px 20px; scroll-snap-type:x mandatory;
+}
+.review-track::-webkit-scrollbar{height:8px;}
+.review-track::-webkit-scrollbar-thumb{background:var(--pink); border-radius:10px;}
+.review-card{
+  flex:0 0 300px; scroll-snap-align:start;
+  background:var(--white); border-radius:var(--radius-md); padding:26px;
+  box-shadow:var(--shadow-soft);
+}
+.review-stars{color:var(--yellow); font-size:16px; margin-bottom:10px;}
+.review-card p{font-size:14px; color:#5a4436; font-weight:600; line-height:1.6;}
+.review-user{display:flex; align-items:center; gap:10px; margin-top:16px;}
+.review-avatar{
+  width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(135deg,var(--lavender),var(--pink)); color:#fff; font-weight:700; font-size:14px;
+}
+.review-user b{font-size:13px;}
+
+/* ============ INSTAGRAM ============ */
+#instafeed{text-align:center;}
+.insta-grid{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin-top:34px;
+}
+.insta-tile{
+  aspect-ratio:1; border-radius:16px;
+  background:linear-gradient(135deg, var(--pink), var(--lavender));
+  display:flex; align-items:center; justify-content:center; font-size:30px; color:#fff;
+  transition:transform 0.3s;
+}
+.insta-tile:hover{transform:scale(1.05);}
+
+/* ============ FOOTER ============ */
+footer{
+  background:var(--choc-deep); color:#f2e4d8; padding:70px 6vw 30px;
+}
+.footer-grid{
+  max-width:1320px; margin:0 auto;
+  display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px;
+}
+.footer-grid h5{font-family:var(--font-display); font-size:15px; color:var(--yellow); margin-bottom:16px; letter-spacing:0.5px;}
+.footer-grid p, .footer-grid a{font-size:14px; color:#d8c3b3; line-height:2; font-weight:500;}
+.footer-grid a:hover{color:var(--yellow);}
+.footer-logo{font-family:var(--font-display); font-size:24px; color:#fff; margin-bottom:8px;}
+.footer-bottom{
+  max-width:1320px; margin:50px auto 0; padding-top:24px;
+  border-top:1px solid rgba(255,255,255,0.1);
+  display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  font-size:13px; color:#b89a86;
+}
+
+/* ============ FLOATING ACTION BUTTONS ============ */
+.fab-stack{
+  position:fixed; right:22px; bottom:24px; z-index:600;
+  display:flex; flex-direction:column; gap:12px; align-items:flex-end;
+}
+.fab{
+  width:54px; height:54px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-size:24px; box-shadow:0 10px 24px rgba(0,0,0,0.25); color:#fff;
+  transition:transform 0.25s;
+}
+.fab:hover{transform:scale(1.1);}
+.fab.wa{background:#25D366;}
+.fab.call{background:var(--lavender-deep);}
+.fab.map{background:#fff; box-shadow:0 10px 24px rgba(0,0,0,0.25), inset 0 0 0 1px rgba(0,0,0,0.06);}
+.fab.insta{background:radial-gradient(circle at 30% 110%, #ffdb8c 0%, #ee2a7b 40%, #6228d7 100%);}
+.fab.top{background:var(--choc-deep); opacity:0; pointer-events:none; transform:translateY(10px);}
+.fab.top.show{opacity:1; pointer-events:auto; transform:translateY(0);}
+
+/* ============ SCROLL REVEAL ============ */
+.reveal{opacity:0; transform:translateY(34px); transition:opacity 0.7s ease, transform 0.7s ease;}
+.reveal.in{opacity:1; transform:translateY(0);}
+
+/* ============ MOBILE ============ */
+@media(max-width:900px){
+  nav.main-nav{display:none;}
+  .menu-toggle{display:block;}
+  .header-actions .chip-btn span.label{display:none;}
+  .hero-inner{grid-template-columns:1fr; text-align:center;}
+  .hero-ctas{justify-content:center;}
+  .hero-stats{justify-content:center;}
+  .hero-visual{height:340px; margin-top:20px;}
+  .cone-hero{font-size:140px;}
+  #about{grid-template-columns:1fr; text-align:center;}
+  .about-art{height:260px;}
+  .about-badges{justify-content:center;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .masonry{columns:2 160px;}
+}
+@media(max-width:520px){
+  .section{padding:70px 6vw 60px;}
+  .footer-grid{grid-template-columns:1fr;}
+}
+
+/* ============ BRAND ICONS ============ */
+.icon{
+  width:18px; height:18px;
+  display:inline-block;
+  vertical-align:middle;
+  flex-shrink:0;
+}
+.icon-lg{width:24px; height:24px;}
+.g-badge{
+  width:18px; height:18px; border-radius:50%;
+  background:conic-gradient(#4285F4 0deg 90deg, #34A853 90deg 180deg, #FBBC05 180deg 270deg, #EA4335 270deg 360deg);
+  position:relative; flex-shrink:0;
+  box-shadow:0 0 0 2px #fff inset;
+}
+.g-badge::after{
+  content:"G"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  color:#fff; font-family:var(--font-display); font-size:11px; font-weight:700;
+  text-shadow:0 1px 1px rgba(0,0,0,0.25);
+}
+.g-badge.lg{width:26px; height:26px;}
+.g-badge.lg::after{font-size:15px;}
+.fab .icon, .fab .g-badge{width:24px; height:24px;}
+.fab .g-badge::after{font-size:13px;}
+
+/* mobile sticky order bar */
+.mobile-order-bar{
+  display:none;
+  position:fixed; left:0; right:0; bottom:0; z-index:590;
+  background:#25D366; color:#fff; text-align:center;
+  padding:14px; font-weight:700; font-size:15px;
+  box-shadow:0 -6px 20px rgba(0,0,0,0.2);
+}
+@media(max-width:900px){
+  .mobile-order-bar{display:block;}
+  .fab-stack{bottom:74px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ ICON SPRITE (hidden) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="icon-whatsapp" viewBox="0 0 32 32">
+      <path fill="currentColor" d="M16.04 3C9.16 3 3.56 8.6 3.56 15.48c0 2.35.65 4.55 1.78 6.44L3 29l7.24-2.29a12.43 12.43 0 0 0 5.8 1.44h.01c6.88 0 12.48-5.6 12.48-12.48C28.53 8.79 22.93 3.19 16.04 3zm0 22.63h-.01a10.36 10.36 0 0 1-5.28-1.45l-.38-.22-3.94 1.25 1.28-3.84-.25-.4a10.3 10.3 0 0 1-1.6-5.5c0-5.72 4.66-10.38 10.4-10.38 2.78 0 5.38 1.08 7.35 3.05a10.32 10.32 0 0 1 3.04 7.34c0 5.73-4.66 10.15-10.61 10.15zm5.7-7.63c-.31-.16-1.84-.91-2.13-1.01-.29-.1-.5-.16-.71.16-.21.31-.81 1.01-1 1.22-.18.21-.37.23-.68.08-.31-.16-1.32-.49-2.51-1.56-.93-.83-1.56-1.85-1.74-2.16-.18-.31-.02-.48.14-.63.14-.14.31-.37.47-.55.15-.19.2-.31.31-.52.1-.21.05-.39-.02-.55-.08-.16-.71-1.72-.98-2.35-.26-.62-.52-.54-.71-.55h-.6c-.21 0-.55.08-.83.39-.29.31-1.09 1.07-1.09 2.6 0 1.53 1.12 3.01 1.27 3.22.16.21 2.2 3.37 5.34 4.72.75.32 1.33.51 1.79.66.75.24 1.43.2 1.97.13.6-.09 1.84-.75 2.1-1.48.26-.72.26-1.34.18-1.47-.08-.14-.28-.21-.6-.36z"/>
+    </symbol>
+    <symbol id="icon-instagram" viewBox="0 0 24 24">
+      <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 2C7.6 2 4 5.6 4 10c0 5.8 7 11.4 7.3 11.6.2.2.5.3.7.3s.5-.1.7-.3C13 21.4 20 15.8 20 10c0-4.4-3.6-8-8-8zm0 10.8A2.8 2.8 0 1 1 12 7.2a2.8 2.8 0 0 1 0 5.6z"/>
+    </symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M6.6 10.8c1.4 2.9 3.7 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.7.6.6 0 1 .4 1 1v3.5c0 .6-.4 1-1 1C10.9 21.1 2.9 13.1 2.9 3.9c0-.6.4-1 1-1H7.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.7.1.4 0 .8-.3 1.1l-2.1 2.1z"/>
+    </symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 2.5l2.9 6.3 6.9.7-5.2 4.7 1.5 6.8L12 17.6l-6.1 3.4 1.5-6.8-5.2-4.7 6.9-.7z"/>
+    </symbol>
+    <symbol id="icon-arrow-up" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M5 12l7-7 7 7"/>
+    </symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M3 6h18M3 12h18M3 18h18"/>
+    </symbol>
+    <symbol id="icon-cone" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 2a5 5 0 0 1 5 5c0 1.7-.8 3.1-2 4l-2.2 9.6a1 1 0 0 1-1.9 0L8.7 11c-1.1-.9-1.9-2.3-1.9-4a5.2 5.2 0 0 1 5.2-5z"/>
+    </symbol>
+    <symbol id="icon-camera" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.8" d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/>
+      <circle cx="12" cy="13" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ SPLASH SCREEN ============ -->
+<div id="splash" aria-hidden="true">
+  <div id="splash-decor"></div>
+  <div id="splash-confetti"></div>
+  <div class="splash-logo-wrap">
+    <div class="splash-cone">🍦</div>
+    <div class="splash-title">Scoops by Aashi</div>
+    <div class="splash-sub">Premium Ice Cream Experience</div>
+  </div>
+  <button class="skip-splash" onclick="closeSplash()">Enter Menu →</button>
+</div>
+
+<!-- ============ AMBIENT BACKGROUND ============ -->
+<div class="bg-decor" id="bgDecor"></div>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="nav-wrap">
+    <div class="logo"><span class="logo-badge">🍨</span> Scoops by Aashi</div>
+    <nav class="main-nav">
+      <a href="#top">Home</a>
+      <a href="#scoops">Menu</a>
+      <a href="#bestsellers">Best Sellers</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#about">About</a>
+      <a href="#footer">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a class="chip-btn rating" href="#" target="_blank" rel="noopener"><svg class="icon" style="color:var(--yellow)"><use href="#icon-star"/></svg> <span class="label">4.9 Rating</span></a>
+      <a class="chip-btn wa" href="#" target="_blank" rel="noopener"><svg class="icon"><use href="#icon-whatsapp"/></svg> <span class="label">Order</span></a>
+      <button class="menu-toggle" onclick="toggleMobileNav()"><svg class="icon-lg"><use href="#icon-menu"/></svg></button>
+    </div>
+  </div>
+  <div id="mobileNav" style="display:none; flex-direction:column; padding:0 6vw 18px; gap:14px; font-weight:700;">
+    <a href="#top" onclick="toggleMobileNav()">Home</a>
+    <a href="#scoops" onclick="toggleMobileNav()">Menu</a>
+    <a href="#bestsellers" onclick="toggleMobileNav()">Best Sellers</a>
+    <a href="#gallery" onclick="toggleMobileNav()">Gallery</a>
+    <a href="#about" onclick="toggleMobileNav()">About</a>
+    <a href="#footer" onclick="toggleMobileNav()">Contact</a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">🍓 Handcrafted Daily • Jaipur's Favourite Scoop</div>
+      <h1>Happiness in<br>Every <span>Scoop</span> 🍨</h1>
+      <p class="lead">Premium Ice Cream • Sundaes • Kulfi • Signature Jars</p>
+      <div class="hero-ctas">
+        <a href="#scoops" class="btn btn-primary">View Menu</a>
+        <a href="#" target="_blank" rel="noopener" class="btn btn-secondary"><svg class="icon"><use href="#icon-whatsapp"/></svg> Order on WhatsApp</a>
+      </div>
+      <div class="hero-stats">
+        <div>20+<small>Flavours</small></div>
+        <div>3<small>Signature Jars</small></div>
+        <div>4.9★<small>Google Rating</small></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="ring" style="width:420px;height:420px;"></div>
+      <div class="ring" style="width:320px;height:320px;"></div>
+      <div class="cone-hero">🍦</div>
+      <div class="orbit-item" style="top:10%; left:8%; animation-delay:0s;">🍓</div>
+      <div class="orbit-item" style="top:15%; right:6%; animation-delay:1s;">🍫</div>
+      <div class="orbit-item" style="bottom:16%; left:4%; animation-delay:2s;">✨</div>
+      <div class="orbit-item" style="bottom:10%; right:10%; animation-delay:1.5s;">🍒</div>
+      <div class="orbit-item" style="top:45%; right:-2%; animation-delay:0.6s;">🧁</div>
+    </div>
+  </div>
+</section>
+
+<div class="drip">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path fill="#ffffff" d="M0,0 L1440,0 L1440,20 C1320,20 1300,55 1240,55 C1180,55 1170,15 1110,15 C1040,15 1030,50 960,50 C900,50 890,10 820,10 C750,10 740,45 670,45 C600,45 590,5 520,5 C450,5 440,40 370,40 C300,40 290,0 220,0 C150,0 140,35 70,35 C35,35 20,10 0,10 Z"></path></svg>
+</div>
+
+<!-- ============ QUICK NAV ============ -->
+<div class="quick-nav">
+  <a href="#scoops">🍨 Scoops</a>
+  <a href="#bestsellers">⭐ Signature Jars</a>
+  <a href="#treats">🍫 Special Treats</a>
+  <a href="#kulfi">🍦 Kulfi</a>
+  <a href="#extras">🧁 Extras</a>
+  <a href="#gallery">📸 Gallery</a>
+  <a href="#bulk">🎉 Bulk Orders</a>
+</div>
+
+<!-- ============ SCOOPS ============ -->
+<section class="section" id="scoops">
+  <div class="section-head reveal">
+    <div class="eyebrow">Classic & Rich</div>
+    <h2>Our Scoops</h2>
+    <p>Ten handcrafted flavours, made rich and creamy — pick one scoop or go big with two.</p>
+  </div>
+  <div class="menu-grid reveal" id="scoopsGrid"></div>
+</section>
+
+<!-- ============ BEST SELLERS ============ -->
+<section class="section" id="bestsellers">
+  <div class="section-head reveal">
+    <div class="eyebrow">Fan Favourites</div>
+    <h2>Our Best Sellers</h2>
+    <p>Big, bold, globally-inspired Signature Jars — the flavours everyone asks for by name.</p>
+  </div>
+  <div class="jar-grid reveal" id="jarGrid"></div>
+</section>
+
+<div class="drip">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path fill="#FFF8F2" d="M0,0 L1440,0 L1440,20 C1320,20 1300,55 1240,55 C1180,55 1170,15 1110,15 C1040,15 1030,50 960,50 C900,50 890,10 820,10 C750,10 740,45 670,45 C600,45 590,5 520,5 C450,5 440,40 370,40 C300,40 290,0 220,0 C150,0 140,35 70,35 C35,35 20,10 0,10 Z"></path></svg>
+</div>
+
+<!-- ============ SPECIAL TREATS ============ -->
+<section class="section" id="treats">
+  <div class="section-head reveal">
+    <div class="eyebrow">Sundaes & Drizzles</div>
+    <h2>Special Treats</h2>
+    <p>Loaded sundaes, fudge, and drizzle-topped indulgences for when one scoop isn't enough.</p>
+  </div>
+  <div class="menu-grid treats-grid reveal" id="treatsGrid"></div>
+</section>
+
+<!-- ============ KULFI ============ -->
+<section class="section" id="kulfi">
+  <div class="section-head reveal">
+    <div class="eyebrow">Traditional Favourite</div>
+    <h2>Kulfi Collection</h2>
+    <p>Slow-set, richly reduced kulfi in classic Indian flavours.</p>
+  </div>
+  <div class="menu-grid kulfi-grid reveal" id="kulfiGrid"></div>
+</section>
+
+<!-- ============ EXTRAS ============ -->
+<section class="section" id="extras">
+  <div class="section-head reveal">
+    <div class="eyebrow">Top It Off</div>
+    <h2>Extras</h2>
+  </div>
+  <div class="extras-row reveal">
+    <div class="extra-pill"><span class="medallion-sm">🍫</span> Choco Chips — Free Topping</div>
+    <div class="extra-pill"><span class="medallion-sm">🌈</span> Colorful Sprinkles — Free Topping</div>
+    <div class="extra-pill"><span class="medallion-sm">🧇</span> Waffle Cone — ₹10</div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="section" id="gallery">
+  <div class="section-head reveal">
+    <div class="eyebrow">A Peek Inside</div>
+    <h2>Gallery</h2>
+    <p>Real product photography lands here soon — this space is ready and waiting.</p>
+  </div>
+  <div class="masonry reveal" id="galleryGrid"></div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="about-art reveal">
+    <div class="blob-shape"></div>
+    <div class="big-emoji">🍨</div>
+  </div>
+  <div class="reveal">
+    <div class="eyebrow">Our Story</div>
+    <h2>About Scoops by Aashi</h2>
+    <p><strong>Scoops by Aashi</strong> is a destination for handcrafted premium ice creams made with rich ingredients, delightful flavours, and unforgettable experiences. Every scoop is prepared to bring happiness, freshness, and sweet memories to every customer. From classic favourites to globally inspired Signature Jars, we serve desserts that everyone loves.</p>
+    <div class="about-badges">
+      <div>🌿 Fresh Daily</div>
+      <div>🏆 4.9★ Rated</div>
+      <div>🎉 Party Ready</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BULK ORDERS ============ -->
+<section class="reveal" id="bulk">
+  <h2>Bulk Party Orders Available</h2>
+  <p>Perfect for celebrations, big or small.</p>
+  <div class="bulk-tags">
+    <span>🎂 Birthday Parties</span>
+    <span>💼 Corporate Events</span>
+    <span>🏫 School Functions</span>
+    <span>💍 Wedding Functions</span>
+    <span>🎊 Festivals</span>
+    <span>👨‍👩‍👧‍👦 Family Gatherings</span>
+  </div>
+  <a href="#" target="_blank" rel="noopener" class="btn btn-secondary"><svg class="icon"><use href="#icon-whatsapp"/></svg> Contact on WhatsApp</a>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section class="section" id="reviews">
+  <div class="section-head reveal">
+    <div class="eyebrow">Loved By Many</div>
+    <h2>Customer Reviews</h2>
+  </div>
+  <div class="review-track reveal" id="reviewTrack"></div>
+</section>
+
+<!-- ============ INSTAGRAM ============ -->
+<section class="section" id="instafeed">
+  <div class="section-head reveal">
+    <div class="eyebrow">Follow Along</div>
+    <h2>@scoopsbyaashi</h2>
+    <p>Our latest scoops, sundaes and jars — straight from the counter.</p>
+  </div>
+  <div class="insta-grid reveal">
+    <div class="insta-tile"><svg class="icon-lg"><use href="#icon-camera"/></svg></div>
+    <div class="insta-tile">🍨</div>
+    <div class="insta-tile">🍫</div>
+    <div class="insta-tile">🍓</div>
+    <div class="insta-tile">🧁</div>
+    <div class="insta-tile"><svg class="icon-lg"><use href="#icon-camera"/></svg></div>
+  </div>
+  <a href="#" target="_blank" rel="noopener" class="btn btn-primary" style="margin-top:30px;"><svg class="icon"><use href="#icon-instagram"/></svg> Follow on Instagram</a>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer id="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">🍨 Scoops by Aashi</div>
+      <p>Premium Ice Cream & Desserts</p>
+      <p style="display:flex;align-items:center;gap:8px;"><svg class="icon" style="color:var(--pink)"><use href="#icon-pin"/></svg> Add business address here</p>
+      <p>⏰ 11:00 AM – 11:00 PM, All Days</p>
+    </div>
+    <div>
+      <h5>Contact</h5>
+      <p><a href="tel:+910000000000" style="display:flex;align-items:center;gap:8px;"><svg class="icon" style="color:var(--mint)"><use href="#icon-phone"/></svg> Add mobile number</a></p>
+      <p><a href="#" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px;"><svg class="icon" style="color:#25D366"><use href="#icon-whatsapp"/></svg> WhatsApp (Bulk Orders)</a></p>
+      <p><a href="mailto:hello@scoopsbyaashi.com">✉️ hello@scoopsbyaashi.com</a></p>
+    </div>
+    <div>
+      <h5>Explore</h5>
+      <p><a href="#scoops">Menu</a></p>
+      <p><a href="#bestsellers">Best Sellers</a></p>
+      <p><a href="#gallery">Gallery</a></p>
+      <p><a href="#" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px;"><span class="g-badge"></span> Google Maps</a></p>
+    </div>
+    <div>
+      <h5>Legal</h5>
+      <p><a href="#">Privacy Policy</a></p>
+      <p><a href="#">Terms</a></p>
+      <p><a href="#" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px;"><svg class="icon" style="color:var(--pink-deep)"><use href="#icon-instagram"/></svg> Instagram</a></p>
+      <p><a href="#" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px;"><span class="g-badge"></span> Google Rating 4.9</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Scoops by Aashi. All rights reserved.</span>
+    <span>Designed with ❤️</span>
+  </div>
+</footer>
+
+<!-- ============ FLOATING BUTTONS ============ -->
+<div class="fab-stack">
+  <a class="fab top" id="fabTop" title="Scroll to top" href="#top"><svg class="icon"><use href="#icon-arrow-up"/></svg></a>
+  <a class="fab insta" title="Instagram" href="#" target="_blank" rel="noopener"><svg class="icon"><use href="#icon-instagram"/></svg></a>
+  <a class="fab map" title="Get Directions on Google Maps" href="#" target="_blank" rel="noopener"><span class="g-badge lg"></span></a>
+  <a class="fab call" title="Call" href="tel:+910000000000"><svg class="icon"><use href="#icon-phone"/></svg></a>
+  <a class="fab wa" title="WhatsApp" href="#" target="_blank" rel="noopener"><svg class="icon"><use href="#icon-whatsapp"/></svg></a>
+</div>
+<div class="mobile-order-bar"><svg class="icon" style="color:#fff"><use href="#icon-whatsapp"/></svg> Order on WhatsApp for Pickup or Bulk Orders</div>
+
+<script>
+/* ============ DATA ============ */
+const scoops = [
+  {name:"Rich Creamy Vanilla", p1:40, p2:70, emoji:"🍦", bg:"linear-gradient(135deg,#FFF3D6,#FFC94A)"},
+  {name:"Rich Creamy Strawberry", p1:40, p2:70, emoji:"🍓", bg:"linear-gradient(135deg,#FFD3E4,#FF6FA5)"},
+  {name:"Buttery Butterscotch", p1:50, p2:80, emoji:"🧈", bg:"linear-gradient(135deg,#FFE7B8,#E8A33D)"},
+  {name:"Creamy Alphonso Mango", p1:60, p2:90, emoji:"🥭", bg:"linear-gradient(135deg,#FFE39A,#FFB020)"},
+  {name:"Rich Creamy Choco Chips", p1:60, p2:90, emoji:"🍫", bg:"linear-gradient(135deg,#E3C9B6,#8B5A3C)"},
+  {name:"Rich Choco Brownie", p1:60, p2:90, emoji:"🍪", bg:"linear-gradient(135deg,#D8B69C,#6B3E26)"},
+  {name:"Rich Coffee", p1:60, p2:99, emoji:"☕", bg:"linear-gradient(135deg,#D9BFA8,#6B4423)"},
+  {name:"Rich Rajbhog", p1:70, p2:99, emoji:"🌸", bg:"linear-gradient(135deg,#FFE0EC,#FFB2CE)"},
+  {name:"Rich Creamy Cookies & Cream", p1:70, p2:99, emoji:"🍪", bg:"linear-gradient(135deg,#EDEDED,#B4B4B4)"},
+  {name:"Rich Afghan Dry Fruit", p1:70, p2:99, emoji:"🥜", bg:"linear-gradient(135deg,#E7CBA0,#B4842D)"},
+];
+
+const jars = [
+  {name:"Kunafa Kiss", country:"Dubai Special", price:179, emoji:"🥮"},
+  {name:"Biscoff Blush", country:"Belgium Special", price:179, emoji:"🍪"},
+  {name:"Nutella Affair", country:"Mexico Special", price:199, emoji:"🍯"},
+];
+
+const treats = [
+  {name:"Chocolate Fudge", price:119, emoji:"🍫"},
+  {name:"Brownie Sundae", price:170, emoji:"🍨"},
+  {name:"Sundae", price:149, emoji:"🍧"},
+  {name:"Real Fruit Ice Cream / Cone", price:"100 / ₹120", emoji:"🍓"},
+  {name:"Kunafa Sundae", price:120, emoji:"🥮"},
+  {name:"Biscoff Sundae", price:120, emoji:"🍪"},
+  {name:"Coffee Sundae", price:159, emoji:"☕"},
+  {name:"Brownie Drizzle", price:119, emoji:"🍫"},
+];
+
+const kulfis = [
+  {name:"Kesar Pista Kulfi", price:60, emoji:"🌰"},
+  {name:"Gulab Kulfi", price:60, emoji:"🌹"},
+  {name:"Paan Kulfi", price:60, emoji:"🍃"},
+  {name:"Tutti Fruti Kulfi", price:60, emoji:"🍬"},
+  {name:"Mango Kulfi", price:60, emoji:"🥭"},
+  {name:"Chocolate Kulfi", price:60, emoji:"🍫"},
+  {name:"Malai Kulfi", price:60, emoji:"🥛"},
+];
+
+const reviews = [
+  {name:"Priya S.", text:"The Kunafa Kiss jar is unreal — best dessert I've had in Jaipur. Ordered twice for parties already!"},
+  {name:"Rohit M.", text:"Rich Rajbhog scoop tastes just like the real mithai. Super creamy and not too sweet."},
+  {name:"Ananya K.", text:"Ordered bulk cups for my daughter's birthday, everyone asked where we got them from. 10/10."},
+  {name:"Karan V.", text:"Malai kulfi hits different on a hot Jaipur evening. Quick WhatsApp ordering too."},
+];
+
+/* ============ RENDER HELPERS ============ */
+function renderMenuGrid(containerId, items, opts={}){
+  const el = document.getElementById(containerId);
+  el.innerHTML = items.map(it => {
+    const priceBlock = it.p1 !== undefined
+      ? `<div class="price-row"><span>1 Scoop</span><span class="price-tag">₹${it.p1}</span></div>
+         <div class="price-row"><span>2 Scoop</span><span class="price-tag">₹${it.p2}</span></div>`
+      : `<div class="single-price">₹${it.price}</div>`;
+    const bg = it.bg || '';
+    return `<div class="menu-card">
+      <div class="medallion" style="${bg?`background:${bg};`:''}">${it.emoji}</div>
+      <h4>${it.name}</h4>
+      ${priceBlock}
+    </div>`;
+  }).join('');
+}
+
+function renderJars(){
+  const el = document.getElementById('jarGrid');
+  el.innerHTML = jars.map(j => `
+    <div class="jar-card">
+      <div class="ribbon">BEST SELLER</div>
+      <div class="jar-emoji">${j.emoji}</div>
+      <h4>${j.name}</h4>
+      <div class="jar-country">${j.country}</div>
+      <div class="jar-price">₹${j.price}</div>
+      <a href="#" target="_blank" rel="noopener" class="btn btn-secondary"><svg class="icon"><use href="#icon-whatsapp"/></svg> Order on WhatsApp</a>
+    </div>
+  `).join('');
+}
+
+function renderReviews(){
+  const el = document.getElementById('reviewTrack');
+  el.innerHTML = reviews.map(r => `
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p>"${r.text}"</p>
+      <div class="review-user">
+        <div class="review-avatar">${r.name.charAt(0)}</div>
+        <b>${r.name}</b>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderGallery(){
+  const el = document.getElementById('galleryGrid');
+  const tiles = ["🍦 Scoops","🍨 Sundaes","🥮 Kunafa Kiss","🍫 Chocolate Fudge","🥛 Kulfi","🍪 Biscoff Blush","🍓 Fruit Cone","🍯 Nutella Affair","🧁 Extras","🎉 Party Orders","☕ Coffee Sundae","🌸 Rajbhog"];
+  el.innerHTML = tiles.map(t => {
+    const [emoji, ...rest] = t.split(' ');
+    return `<div class="masonry-item"><span class="emoji">${emoji}</span>${rest.join(' ')}<br><small style="opacity:.7;font-weight:600;">Photo coming soon</small></div>`;
+  }).join('');
+}
+
+renderMenuGrid('scoopsGrid', scoops);
+renderMenuGrid('treatsGrid', treats);
+renderMenuGrid('kulfiGrid', kulfis);
+renderJars();
+renderReviews();
+renderGallery();
+
+/* ============ SPLASH SCREEN LOGIC ============ */
+const splashDecor = document.getElementById('splash-decor');
+const decorEmojis = ["🍦","🍨","🍓","🍫","🧁","✨","🍒","🌈"];
+for(let i=0;i<16;i++){
+  const s = document.createElement('div');
+  s.className = 'splash-float';
+  s.textContent = decorEmojis[i % decorEmojis.length];
+  s.style.left = Math.random()*96 + '%';
+  s.style.animationDuration = (5 + Math.random()*5) + 's';
+  s.style.animationDelay = (Math.random()*4) + 's';
+  s.style.fontSize = (26 + Math.random()*28) + 'px';
+  splashDecor.appendChild(s);
+}
+for(let i=0;i<10;i++){
+  const sp = document.createElement('div');
+  sp.className='splash-sparkle';
+  sp.textContent='✦';
+  sp.style.left = Math.random()*100+'%';
+  sp.style.top = Math.random()*100+'%';
+  sp.style.animationDelay = (Math.random()*2)+'s';
+  splashDecor.appendChild(sp);
+}
+const confettiColors = ['#FF6FA5','#FFC94A','#A8E6CF','#B48FD6','#ffffff'];
+const confettiWrap = document.getElementById('splash-confetti');
+for(let i=0;i<40;i++){
+  const c = document.createElement('div');
+  c.className='confetti-piece';
+  c.style.left = Math.random()*100+'%';
+  c.style.background = confettiColors[i % confettiColors.length];
+  c.style.animationDelay = (1.4 + Math.random()*0.8)+'s';
+  c.style.transform = `rotate(${Math.random()*360}deg)`;
+  confettiWrap.appendChild(c);
+}
+
+function closeSplash(){
+  document.getElementById('splash').classList.add('hide');
+  document.body.style.overflow = 'auto';
+  setTimeout(()=>{ document.getElementById('splash').style.display='none'; }, 950);
+}
+document.body.style.overflow='hidden';
+window.addEventListener('load', ()=>{
+  setTimeout(closeSplash, 3600);
+});
+
+/* ============ AMBIENT BACKGROUND BLOBS ============ */
+const bgDecor = document.getElementById('bgDecor');
+const blobDefs = [
+  {c:'#F3E3FF', size:340, top:'2%', left:'-6%'},
+  {c:'#FFE3EE', size:280, top:'30%', left:'92%'},
+  {c:'#E4FFF1', size:260, top:'65%', left:'-4%'},
+  {c:'#FFF0CE', size:300, top:'85%', left:'85%'},
+];
+blobDefs.forEach(b=>{
+  const d = document.createElement('div');
+  d.className='blob';
+  d.style.width = b.size+'px';
+  d.style.height = b.size+'px';
+  d.style.top = b.top;
+  d.style.left = b.left;
+  d.style.background = b.c;
+  bgDecor.appendChild(d);
+});
+
+/* ============ MOBILE NAV ============ */
+function toggleMobileNav(){
+  const nav = document.getElementById('mobileNav');
+  nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+}
+
+/* ============ SCROLL REVEAL ============ */
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('in'); observer.unobserve(e.target); }
+  });
+}, {threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+/* ============ SCROLL TO TOP FAB ============ */
+const fabTop = document.getElementById('fabTop');
+window.addEventListener('scroll', ()=>{
+  if(window.scrollY > 500){ fabTop.classList.add('show'); } else { fabTop.classList.remove('show'); }
+});
+</script>
+</body>
+</html>
